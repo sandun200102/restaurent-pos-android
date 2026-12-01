@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {activeOrders,occupiedTables} from '../src/active-orders.js';
+const orders=[{id:'1',table:'a',type:'Dine In',status:'Pending'},{id:'2',table:'a',type:'Dine In',status:'Ready'},{id:'3',table:'b',type:'Dine In',status:'Completed'},{id:'4',table:'b',type:'Dine In',status:'Canceled'},{id:'5',type:'Take Away',status:'Pending'}];
+test('only occupied tables with active dine-in orders',()=>assert.deepEqual(occupiedTables([{id:'a'},{id:'b'},{id:'c'}],orders),[{id:'a',count:2}]));
+test('table filter and takeaway exclude closed orders',()=>{assert.deepEqual(activeOrders(orders,'Dine In','a').map(o=>o.id),['1','2']);assert.deepEqual(activeOrders(orders,'Take Away').map(o=>o.id),['5']);assert.equal(activeOrders(orders,'Dine In','b').length,0)});
+test('paid-only order retains table until explicitly closed',()=>{const o={id:'p',table:'a',type:'Dine In',status:'Completed',keepOpen:true};assert.equal(occupiedTables([{id:'a'}],[o])[0].count,1);assert.equal(occupiedTables([{id:'a'}],[{...o,keepOpen:false}]).length,0)});

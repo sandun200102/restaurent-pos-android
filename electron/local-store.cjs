@@ -1,0 +1,9 @@
+const {DatabaseSync}=require('node:sqlite');
+const {pbkdf2Sync,timingSafeEqual}=require('node:crypto');
+function init(db){db.exec('CREATE TABLE IF NOT EXISTS local_data (key TEXT PRIMARY KEY, value TEXT NOT NULL)');}
+function validKey(key){return typeof key==='string'&&key.length<=500&&key.startsWith('royal-');}
+function read(db,key){if(!validKey(key))throw Error('Invalid local key');return db.prepare('SELECT value FROM local_data WHERE key=?').get(key)?.value??null;}
+function write(db,key,value){if(!validKey(key)||typeof value!=='string')throw Error('Invalid local data');db.prepare('INSERT INTO local_data VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,value);return true;}
+function authenticate(db,email,password){const users=JSON.parse(read(db,'royal-pos-local-users-v03')||'[]');const u=users.find(x=>x.email===email&&x.active&&x.role==='Admin');if(!u||typeof password!=='string'||password.length>1024)return false;const actual=pbkdf2Sync(password,u.salt,600000,32,'sha256'),expected=Buffer.from(u.hash,'hex');return expected.length===actual.length&&timingSafeEqual(actual,expected);}
+function verifyFull(file){const db=new DatabaseSync(file,{readOnly:true});try{if(db.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')throw Error('Corrupt backup');for(const t of ['local_data','outbox','printer_settings','print_jobs'])if(!db.prepare('SELECT name FROM sqlite_master WHERE type=\'table\' AND name=?').get(t))throw Error('Not a full Royal Cafe backup');const state=JSON.parse(read(db,'royal-pos-v1')||'null'),users=JSON.parse(read(db,'royal-pos-local-users-v03')||'null');if(!state||!Array.isArray(state.orders)||!Array.isArray(state.products)||!Array.isArray(users)||!users.some(u=>u.active&&u.role==='Admin'&&u.hash&&u.salt))throw Error('Backup has no valid business data or Super Admin');}finally{db.close();}}
+module.exports={init,read,write,authenticate,verifyFull};

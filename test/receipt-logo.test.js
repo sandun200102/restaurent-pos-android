@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {logoFormat} from '../src/receipt-logo.js';
+test('logo detects image bytes independent of missing or incorrect MIME',()=>{assert.equal(logoFormat(Uint8Array.from([137,80,78,71,13,10,26,10])),'image/png');assert.equal(logoFormat(Uint8Array.from([255,216,255])),'image/jpeg');assert.equal(logoFormat(new TextEncoder().encode('RIFF0000WEBP')),'image/webp');assert.throws(()=>logoFormat(new TextEncoder().encode('<svg>')),/valid PNG/)});

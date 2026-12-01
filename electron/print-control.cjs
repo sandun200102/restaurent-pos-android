@@ -1,0 +1,4 @@
+function pageSize(paper,heightPx=300){if(paper==='A4')return 'A4';if(!['58mm','80mm'].includes(paper)||!Number.isFinite(heightPx)||heightPx<=0)throw Error('Invalid print dimensions');return {width:paper==='58mm'?58000:80000,height:Math.max(50000,Math.ceil(heightPx*25400/96)+10000)}}
+async function bounded(work,ms=30000){const controller=new AbortController();let timer;try{return await Promise.race([Promise.resolve().then(()=>work(controller.signal)),new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Print timed out; check physical output before retry'))},ms)})])}finally{clearTimeout(timer)}}
+function cancelPending(db,id){return db.prepare("UPDATE print_jobs SET state='canceled',error='Canceled by operator before sending' WHERE id=? AND state='pending'").run(id).changes>0}
+module.exports={pageSize,bounded,cancelPending};

@@ -1,0 +1,862 @@
+
+> new-royal-cafe-pos@2.1.8 test
+> node --test
+
+TAP version 13
+# Subtest: only occupied tables with active dine-in orders
+ok 1 - only occupied tables with active dine-in orders
+  ---
+  duration_ms: 1.58157
+  type: 'test'
+  ...
+# Subtest: table filter and takeaway exclude closed orders
+ok 2 - table filter and takeaway exclude closed orders
+  ---
+  duration_ms: 0.359151
+  type: 'test'
+  ...
+# Subtest: paid-only order retains table until explicitly closed
+ok 3 - paid-only order retains table until explicitly closed
+  ---
+  duration_ms: 0.173961
+  type: 'test'
+  ...
+# Subtest: discount before service
+ok 4 - discount before service
+  ---
+  duration_ms: 1.691916
+  type: 'test'
+  ...
+# Subtest: stock deduction and cancellation restore
+ok 5 - stock deduction and cancellation restore
+  ---
+  duration_ms: 0.57168
+  type: 'test'
+  ...
+# Subtest: aggregate shortage
+ok 6 - aggregate shortage
+  ---
+  duration_ms: 0.434454
+  type: 'test'
+  ...
+# Subtest: split payment
+ok 7 - split payment
+  ---
+  duration_ms: 0.420343
+  type: 'test'
+  ...
+# Subtest: cash tender validates optional input and split payment change
+ok 8 - cash tender validates optional input and split payment change
+  ---
+  duration_ms: 2.042533
+  type: 'test'
+  ...
+# Subtest: command and overlay retain tender without affecting allocated payment
+ok 9 - command and overlay retain tender without affecting allocated payment
+  ---
+  duration_ms: 4.462094
+  type: 'test'
+  ...
+# Subtest: receipt formats show tender and change but KOT and legacy receipts do not
+ok 10 - receipt formats show tender and change but KOT and legacy receipts do not
+  ---
+  duration_ms: 17.615298
+  type: 'test'
+  ...
+# Subtest: 84 distinct menu products with unique SKU and id
+ok 11 - 84 distinct menu products with unique SKU and id
+  ---
+  duration_ms: 0.99635
+  type: 'test'
+  ...
+# Subtest: bundled image references exist
+ok 12 - bundled image references exist
+  ---
+  duration_ms: 0.533433
+  type: 'test'
+  ...
+# Subtest: sample import preserves existing product prices and is repeatable
+ok 13 - sample import preserves existing product prices and is repeatable
+  ---
+  duration_ms: 0.489717
+  type: 'test'
+  ...
+# Subtest: duplicate barcode rejected, blank barcode allowed
+ok 14 - duplicate barcode rejected, blank barcode allowed
+  ---
+  duration_ms: 0.568786
+  type: 'test'
+  ...
+# Subtest: family variant accepted by offline command, unknown variant rejected
+ok 15 - family variant accepted by offline command, unknown variant rejected
+  ---
+  duration_ms: 3.672206
+  type: 'test'
+  ...
+# Subtest: unpriced products cannot become offline order lines
+ok 16 - unpriced products cannot become offline order lines
+  ---
+  duration_ms: 0.181283
+  type: 'test'
+  ...
+# Subtest: six supported backup intervals only
+ok 17 - six supported backup intervals only
+  ---
+  duration_ms: 0.68448
+  type: 'test'
+  ...
+# Subtest: interval runs at elapsed threshold
+ok 18 - interval runs at elapsed threshold
+  ---
+  duration_ms: 0.63106
+  type: 'test'
+  ...
+# Subtest: every time only uploads changed revisions after first backup
+ok 19 - every time only uploads changed revisions after first backup
+  ---
+  duration_ms: 0.128203
+  type: 'test'
+  ...
+# Subtest: missing successful backup is immediately due
+ok 20 - missing successful backup is immediately due
+  ---
+  duration_ms: 0.089254
+  type: 'test'
+  ...
+# Subtest: Colombo business date crosses UTC midnight
+ok 21 - Colombo business date crosses UTC midnight
+  ---
+  duration_ms: 18.38791
+  type: 'test'
+  ...
+# Subtest: confirmed-only report, costs, expenses, current stock and margins
+ok 22 - confirmed-only report, costs, expenses, current stock and margins
+  ---
+  duration_ms: 1.117552
+  type: 'test'
+  ...
+# Subtest: date range excludes sales and expenses
+ok 23 - date range excludes sales and expenses
+  ---
+  duration_ms: 0.36562
+  type: 'test'
+  ...
+# Subtest: legacy allocation is explicitly estimated
+ok 24 - legacy allocation is explicitly estimated
+  ---
+  duration_ms: 0.516377
+  type: 'test'
+  ...
+# Subtest: shift includes only confirmed payments for the correct account and window
+ok 25 - shift includes only confirmed payments for the correct account and window
+  ---
+  duration_ms: 1.100686
+  type: 'test'
+  ...
+# Subtest: amount bounds and precision
+ok 26 - amount bounds and precision
+  ---
+  duration_ms: 0.348795
+  type: 'test'
+  ...
+# Subtest: accountant sends only expenses
+ok 27 - accountant sends only expenses
+  ---
+  duration_ms: 0.26552
+  type: 'test'
+  ...
+# Subtest: CSV neutralizes formulas; workbook has ZIP signature
+ok 28 - CSV neutralizes formulas; workbook has ZIP signature
+  ---
+  duration_ms: 1.970485
+  type: 'test'
+  ...
+# (node:8583) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: complete offline backup preserves business, users, HR, settings and printer tables
+ok 29 - complete offline backup preserves business, users, HR, settings and printer tables
+  ---
+  duration_ms: 476.502815
+  type: 'test'
+  ...
+# Subtest: daily payroll counts approved unique days and approved extra hours
+ok 30 - daily payroll counts approved unique days and approved extra hours
+  ---
+  duration_ms: 2.731946
+  type: 'test'
+  ...
+# Subtest: monthly rate remains fixed
+ok 31 - monthly rate remains fixed
+  ---
+  duration_ms: 0.211349
+  type: 'test'
+  ...
+# Subtest: employee view does not render other employee records
+ok 32 - employee view does not render other employee records
+  ---
+  duration_ms: 17.32481
+  type: 'test'
+  ...
+# Subtest: Admin has no personal dashboard; employee roles retain access
+ok 33 - Admin has no personal dashboard; employee roles retain access
+  ---
+  duration_ms: 0.230808
+  type: 'test'
+  ...
+# Subtest: daily grid saves totals idempotently and preserves other dates
+ok 34 - daily grid saves totals idempotently and preserves other dates
+  ---
+  duration_ms: 1.640619
+  type: 'test'
+  ...
+# Subtest: daily grid rejects invalid hours or missing employees
+ok 35 - daily grid rejects invalid hours or missing employees
+  ---
+  duration_ms: 0.587705
+  type: 'test'
+  ...
+# Subtest: HR list excludes admin accounts and includes row profile actions
+ok 36 - HR list excludes admin accounts and includes row profile actions
+  ---
+  duration_ms: 0.973555
+  type: 'test'
+  ...
+# Subtest: profile view is read-only and edit mode exposes profile form
+ok 37 - profile view is read-only and edit mode exposes profile form
+  ---
+  duration_ms: 0.652972
+  type: 'test'
+  ...
+# Subtest: 84 Sinhala catalog names
+ok 38 - 84 Sinhala catalog names
+  ---
+  duration_ms: 1.504104
+  type: 'test'
+  ...
+# Subtest: per account device preference
+ok 39 - per account device preference
+  ---
+  duration_ms: 0.393201
+  type: 'test'
+  ...
+# Subtest: report translation preserves numbers and data
+ok 40 - report translation preserves numbers and data
+  ---
+  duration_ms: 0.644941
+  type: 'test'
+  ...
+# Subtest: Sinhala receipt and KOT preserve Unicode and exclude kitchen prices
+ok 41 - Sinhala receipt and KOT preserve Unicode and exclude kitchen prices
+  ---
+  duration_ms: 0.543498
+  type: 'test'
+  ...
+# Subtest: raster packs black pixels and supports no cut
+ok 42 - raster packs black pixels and supports no cut
+  ---
+  duration_ms: 0.419832
+  type: 'test'
+  ...
+# Subtest: mixed order routes only selected items without changing receipt
+ok 43 - mixed order routes only selected items without changing receipt
+  ---
+  duration_ms: 1.466417
+  type: 'test'
+  ...
+# Subtest: snapshot survives later catalog changes
+ok 44 - snapshot survives later catalog changes
+  ---
+  duration_ms: 0.221303
+  type: 'test'
+  ...
+# Subtest: offline create command keeps routing boolean
+ok 45 - offline create command keeps routing boolean
+  ---
+  duration_ms: 3.360267
+  type: 'test'
+  ...
+# Subtest: auto KOT skips non-kitchen and uses distinct append job ID
+ok 46 - auto KOT skips non-kitchen and uses distinct append job ID
+  ---
+  duration_ms: 0.343567
+  type: 'test'
+  ...
+# Subtest: board toggle persists independently of print
+ok 47 - board toggle persists independently of print
+  ---
+  duration_ms: 0.356016
+  type: 'test'
+  ...
+# Subtest: disabled auto print skips jobs and uncertain output is reported
+ok 48 - disabled auto print skips jobs and uncertain output is reported
+  ---
+  duration_ms: 0.590659
+  type: 'test'
+  ...
+# Subtest: KOT clock handles remaining, overdue and unknown timestamps
+ok 49 - KOT clock handles remaining, overdue and unknown timestamps
+  ---
+  duration_ms: 1.245535
+  type: 'test'
+  ...
+# Subtest: config tiles cover reference sections
+ok 50 - config tiles cover reference sections
+  ---
+  duration_ms: 0.421675
+  type: 'test'
+  ...
+# Subtest: expenses removed from config
+ok 51 - expenses removed from config
+  ---
+  duration_ms: 0.110296
+  type: 'test'
+  ...
+# Subtest: existing products supply reference records
+ok 52 - existing products supply reference records
+  ---
+  duration_ms: 1.890134
+  type: 'test'
+  ...
+# Subtest: duplicate names case insensitive
+ok 53 - duplicate names case insensitive
+  ---
+  duration_ms: 0.789418
+  type: 'test'
+  ...
+# Subtest: subcategory parent must exist
+ok 54 - subcategory parent must exist
+  ---
+  duration_ms: 0.206251
+  type: 'test'
+  ...
+# Subtest: used records cannot be deleted
+ok 55 - used records cannot be deleted
+  ---
+  duration_ms: 0.233562
+  type: 'test'
+  ...
+# Subtest: inactive records hidden but current retained
+ok 56 - inactive records hidden but current retained
+  ---
+  duration_ms: 0.360222
+  type: 'test'
+  ...
+# Subtest: unused record can be created edited deleted
+ok 57 - unused record can be created edited deleted
+  ---
+  duration_ms: 0.209455
+  type: 'test'
+  ...
+# Subtest: catalog scopes filter new product selections
+ok 58 - catalog scopes filter new product selections
+  ---
+  duration_ms: 9.445253
+  type: 'test'
+  ...
+# Subtest: catalog requires valid nonempty scopes
+ok 59 - catalog requires valid nonempty scopes
+  ---
+  duration_ms: 0.276156
+  type: 'test'
+  ...
+# Subtest: cannot remove scope used by existing product
+ok 60 - cannot remove scope used by existing product
+  ---
+  duration_ms: 0.463578
+  type: 'test'
+  ...
+# Subtest: deleted unused default UOM does not reappear
+ok 61 - deleted unused default UOM does not reappear
+  ---
+  duration_ms: 0.61832
+  type: 'test'
+  ...
+# (node:8641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cashier cannot override service or discount
+ok 62 - cashier cannot override service or discount
+  ---
+  duration_ms: 2.681655
+  type: 'test'
+  ...
+# Subtest: admin override supported
+ok 63 - admin override supported
+  ---
+  duration_ms: 0.183456
+  type: 'test'
+  ...
+# Subtest: reject fractional quantity
+ok 64 - reject fractional quantity
+  ---
+  duration_ms: 0.222435
+  type: 'test'
+  ...
+# Subtest: dine-in table optional, takeaway table prohibited
+ok 65 - dine-in table optional, takeaway table prohibited
+  ---
+  duration_ms: 0.849929
+  type: 'test'
+  ...
+# Subtest: pending order and payment overlay is nonmutating
+ok 66 - pending order and payment overlay is nonmutating
+  ---
+  duration_ms: 0.541605
+  type: 'test'
+  ...
+# Subtest: overlay does not duplicate already accepted order
+ok 67 - overlay does not duplicate already accepted order
+  ---
+  duration_ms: 0.174293
+  type: 'test'
+  ...
+# Subtest: SQLite persistence across reopen, per owner
+ok 68 - SQLite persistence across reopen, per owner
+  ---
+  duration_ms: 6.001981
+  type: 'test'
+  ...
+# Subtest: business conflicts are distinguished from network failure
+ok 69 - business conflicts are distinguished from network failure
+  ---
+  duration_ms: 0.11278
+  type: 'test'
+  ...
+# Subtest: queued pay-only retains open flag without mutating confirmed data
+ok 70 - queued pay-only retains open flag without mutating confirmed data
+  ---
+  duration_ms: 0.361063
+  type: 'test'
+  ...
+# Subtest: approved advance and net salary counted once on actual dates
+ok 71 - approved advance and net salary counted once on actual dates
+  ---
+  duration_ms: 4.10689
+  type: 'test'
+  ...
+# Subtest: unpriced resale product can receive priced stock
+ok 72 - unpriced resale product can receive priced stock
+  ---
+  duration_ms: 13.620477
+  type: 'test'
+  ...
+# Subtest: salary document name and escaped shop heading
+ok 73 - salary document name and escaped shop heading
+  ---
+  duration_ms: 0.543859
+  type: 'test'
+  ...
+# (node:8667) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: explicit thermal dimensions in microns and A4
+ok 74 - explicit thermal dimensions in microns and A4
+  ---
+  duration_ms: 2.055764
+  type: 'test'
+  ...
+# Subtest: timeout releases waiting operation and aborts transport
+ok 75 - timeout releases waiting operation and aborts transport
+  ---
+  duration_ms: 10.604538
+  type: 'test'
+  ...
+# Subtest: cancel only pending jobs and retain duplicate protection ID
+ok 76 - cancel only pending jobs and retain duplicate protection ID
+  ---
+  duration_ms: 1.046084
+  type: 'test'
+  ...
+# Subtest: printer dropdown stores device name, displays friendly name and restores selection
+ok 77 - printer dropdown stores device name, displays friendly name and restores selection
+  ---
+  duration_ms: 1.039814
+  type: 'test'
+  ...
+# Subtest: missing saved printer visibly unavailable; no silent fallback
+ok 78 - missing saved printer visibly unavailable; no silent fallback
+  ---
+  duration_ms: 0.124537
+  type: 'test'
+  ...
+# Subtest: device names escaped
+ok 79 - device names escaped
+  ---
+  duration_ms: 0.12648
+  type: 'test'
+  ...
+# Subtest: receipt contains total, provisional marker and QR command
+ok 80 - receipt contains total, provisional marker and QR command
+  ---
+  duration_ms: 2.023255
+  type: 'test'
+  ...
+# Subtest: KOT omits price and receipt QR
+ok 81 - KOT omits price and receipt QR
+  ---
+  duration_ms: 0.495766
+  type: 'test'
+  ...
+# Subtest: drawer pulse and invalid job
+ok 82 - drawer pulse and invalid job
+  ---
+  duration_ms: 0.948267
+  type: 'test'
+  ...
+# Subtest: control characters removed from order text
+ok 83 - control characters removed from order text
+  ---
+  duration_ms: 0.169215
+  type: 'test'
+  ...
+# Subtest: custom and single portions
+ok 84 - custom and single portions
+  ---
+  duration_ms: 1.666768
+  type: 'test'
+  ...
+# Subtest: production deducts raw materials, sale deducts finished stock only
+ok 85 - production deducts raw materials, sale deducts finished stock only
+  ---
+  duration_ms: 3.259956
+  type: 'test'
+  ...
+# Subtest: insufficient raw material does not mutate original
+ok 86 - insufficient raw material does not mutate original
+  ---
+  duration_ms: 0.646483
+  type: 'test'
+  ...
+# Subtest: reject overlapping batch and expired sales
+ok 87 - reject overlapping batch and expired sales
+  ---
+  duration_ms: 0.993815
+  type: 'test'
+  ...
+# Subtest: wastage reduces finished stock and records cost
+ok 88 - wastage reduces finished stock and records cost
+  ---
+  duration_ms: 0.606512
+  type: 'test'
+  ...
+# Subtest: resale receipt uses purchase unit cost
+ok 89 - resale receipt uses purchase unit cost
+  ---
+  duration_ms: 1.484294
+  type: 'test'
+  ...
+# Subtest: cash credit card and arbitrary split purchase allocations
+ok 90 - cash credit card and arbitrary split purchase allocations
+  ---
+  duration_ms: 1.828722
+  type: 'test'
+  ...
+# Subtest: date presets and custom ranges
+ok 91 - date presets and custom ranges
+  ---
+  duration_ms: 15.578774
+  type: 'test'
+  ...
+# Subtest: purchase stock is not double counted as expense and credit is visible
+ok 92 - purchase stock is not double counted as expense and credit is visible
+  ---
+  duration_ms: 1.012173
+  type: 'test'
+  ...
+# Subtest: resale receipt stores split payment and invalid split leaves source unchanged
+ok 93 - resale receipt stores split payment and invalid split leaves source unchanged
+  ---
+  duration_ms: 3.876143
+  type: 'test'
+  ...
+# Subtest: automatic receipt has stable ID for pay only and pay close, confirmed marker and split payment
+ok 94 - automatic receipt has stable ID for pay only and pay close, confirmed marker and split payment
+  ---
+  duration_ms: 0.978062
+  type: 'test'
+  ...
+# Subtest: disabled, unset, and absent printer do not queue automatic receipts
+ok 95 - disabled, unset, and absent printer do not queue automatic receipts
+  ---
+  duration_ms: 0.258809
+  type: 'test'
+  ...
+# Subtest: enabled automatic receipts use persistent queue with the same key on replay
+ok 96 - enabled automatic receipts use persistent queue with the same key on replay
+  ---
+  duration_ms: 0.550719
+  type: 'test'
+  ...
+# Subtest: queue failure propagates so durable payment handoff can retry
+ok 97 - queue failure propagates so durable payment handoff can retry
+  ---
+  duration_ms: 0.594144
+  type: 'test'
+  ...
+# Subtest: logo detects image bytes independent of missing or incorrect MIME
+ok 98 - logo detects image bytes independent of missing or incorrect MIME
+  ---
+  duration_ms: 1.305575
+  type: 'test'
+  ...
+# (node:8744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: SQLite backup includes committed WAL data and can restore
+ok 99 - SQLite backup includes committed WAL data and can restore
+  ---
+  duration_ms: 13.881449
+  type: 'test'
+  ...
+# Subtest: invalid backup rejected before target replacement
+ok 100 - invalid backup rejected before target replacement
+  ---
+  duration_ms: 0.866403
+  type: 'test'
+  ...
+# Subtest: fractional cents rejected
+ok 101 - fractional cents rejected
+  ---
+  duration_ms: 0.237717
+  type: 'test'
+  ...
+# Subtest: Sinhala login error translated
+ok 102 - Sinhala login error translated
+  ---
+  duration_ms: 0.178629
+  type: 'test'
+  ...
+# Subtest: replay overlay does not duplicate confirmed order
+ok 103 - replay overlay does not duplicate confirmed order
+  ---
+  duration_ms: 0.423167
+  type: 'test'
+  ...
+# Subtest: stock conflict classified; network timeout is retryable
+ok 104 - stock conflict classified; network timeout is retryable
+  ---
+  duration_ms: 0.162725
+  type: 'test'
+  ...
+# Subtest: overview precedes tabs and only selected section renders
+ok 105 - overview precedes tabs and only selected section renders
+  ---
+  duration_ms: 25.55768
+  type: 'test'
+  ...
+# Subtest: individual date filters survive tab switches and unknown tab defaults to income
+ok 106 - individual date filters survive tab switches and unknown tab defaults to income
+  ---
+  duration_ms: 2.141962
+  type: 'test'
+  ...
+# Subtest: admin access and unknown role denied
+ok 107 - admin access and unknown role denied
+  ---
+  duration_ms: 0.739403
+  type: 'test'
+  ...
+# Subtest: cashier payments but not cancellation or users
+ok 108 - cashier payments but not cancellation or users
+  ---
+  duration_ms: 0.110907
+  type: 'test'
+  ...
+# Subtest: chef status but not payment
+ok 109 - chef status but not payment
+  ---
+  duration_ms: 0.122524
+  type: 'test'
+  ...
+# Subtest: manager edit scoped to authorized module
+ok 110 - manager edit scoped to authorized module
+  ---
+  duration_ms: 1.060856
+  type: 'test'
+  ...
+# Subtest: retired stock modules denied even to admin
+ok 111 - retired stock modules denied even to admin
+  ---
+  duration_ms: 0.133791
+  type: 'test'
+  ...
+# Subtest: supplier directory validates duplicate names and credit limit
+ok 112 - supplier directory validates duplicate names and credit limit
+  ---
+  duration_ms: 1.145614
+  type: 'test'
+  ...
+# Subtest: linked purchases survive rename and prevent deletion
+ok 113 - linked purchases survive rename and prevent deletion
+  ---
+  duration_ms: 1.205113
+  type: 'test'
+  ...
+# Subtest: legacy purchases match exact name and prevent unsafe rename
+ok 114 - legacy purchases match exact name and prevent unsafe rename
+  ---
+  duration_ms: 0.223907
+  type: 'test'
+  ...
+# Subtest: chef only sends orders
+ok 115 - chef only sends orders
+  ---
+  duration_ms: 1.766648
+  type: 'test'
+  ...
+# Subtest: projection excludes local audit and queue
+ok 116 - projection excludes local audit and queue
+  ---
+  duration_ms: 0.32559
+  type: 'test'
+  ...
+# Subtest: merge keeps local metadata and ignores unknown keys
+ok 117 - merge keeps local metadata and ignores unknown keys
+  ---
+  duration_ms: 1.04927
+  type: 'test'
+  ...
+# Subtest: cloud writes require connection, initial sync and permitted role
+ok 118 - cloud writes require connection, initial sync and permitted role
+  ---
+  duration_ms: 0.15929
+  type: 'test'
+  ...
+# Subtest: retired stock data removed without changing quantities, recipes or sales
+ok 119 - retired stock data removed without changing quantities, recipes or sales
+  ---
+  duration_ms: 0.236886
+  type: 'test'
+  ...
+# Subtest: color defaults and validation reject unsafe CSS
+ok 120 - color defaults and validation reject unsafe CSS
+  ---
+  duration_ms: 1.795121
+  type: 'test'
+  ...
+# Subtest: report colors independently applied with readable foreground
+ok 121 - report colors independently applied with readable foreground
+  ---
+  duration_ms: 0.638581
+  type: 'test'
+  ...
+# Subtest: mode palettes are separate and all picker inputs rendered
+ok 122 - mode palettes are separate and all picker inputs rendered
+  ---
+  duration_ms: 0.694806
+  type: 'test'
+  ...
+# Subtest: English USB receipts and KOT default to raster even without a logo
+ok 123 - English USB receipts and KOT default to raster even without a logo
+  ---
+  duration_ms: 1.008858
+  type: 'test'
+  ...
+# Subtest: thermal receipt includes safe logo, aligned items and footer after totals
+ok 124 - thermal receipt includes safe logo, aligned items and footer after totals
+  ---
+  duration_ms: 18.639419
+  type: 'test'
+  ...
+# Subtest: KOT excludes logo, prices, payment and footer, preserves eight digit number
+ok 125 - KOT excludes logo, prices, payment and footer, preserves eight digit number
+  ---
+  duration_ms: 0.461524
+  type: 'test'
+  ...
+# Subtest: bitmap emits 58mm raster rows and respects cutter setting
+ok 126 - bitmap emits 58mm raster rows and respects cutter setting
+  ---
+  duration_ms: 1.17633
+  type: 'test'
+  ...
+# Subtest: unconfirmed KOT hides cloud warning in raster and text while receipts retain it
+ok 127 - unconfirmed KOT hides cloud warning in raster and text while receipts retain it
+  ---
+  duration_ms: 3.355009
+  type: 'test'
+  ...
+# Subtest: receipt paper feed is compact at top and one line longer at bottom; KOT unchanged
+ok 128 - receipt paper feed is compact at top and one line longer at bottom; KOT unchanged
+  ---
+  duration_ms: 4.228223
+  type: 'test'
+  ...
+# Subtest: numeric reference consistent in browser and printer, Colombo date
+ok 129 - numeric reference consistent in browser and printer, Colombo date
+  ---
+  duration_ms: 14.807437
+  type: 'test'
+  ...
+# Subtest: KOT is compact, without shop details or prices, bold enlarged number
+ok 130 - KOT is compact, without shop details or prices, bold enlarged number
+  ---
+  duration_ms: 2.226591
+  type: 'test'
+  ...
+# Subtest: receipt has branding and totals
+ok 131 - receipt has branding and totals
+  ---
+  duration_ms: 0.365019
+  type: 'test'
+  ...
+# Subtest: username aliases resolve consistently and real emails stay unchanged
+ok 132 - username aliases resolve consistently and real emails stay unchanged
+  ---
+  duration_ms: 2.137978
+  type: 'test'
+  ...
+# Subtest: per-user manual ticks can expand or restrict the role defaults
+ok 133 - per-user manual ticks can expand or restrict the role defaults
+  ---
+  duration_ms: 1.040405
+  type: 'test'
+  ...
+# Subtest: legacy accounts retain role defaults and zero selected permissions are honored
+ok 134 - legacy accounts retain role defaults and zero selected permissions are honored
+  ---
+  duration_ms: 0.114292
+  type: 'test'
+  ...
+# Subtest: creation has no UUID field, account edit preserves selected checks and escapes names
+ok 135 - creation has no UUID field, account edit preserves selected checks and escapes names
+  ---
+  duration_ms: 0.962368
+  type: 'test'
+  ...
+# Subtest: local manual access overrides role defaults without granting administration
+ok 136 - local manual access overrides role defaults without granting administration
+  ---
+  duration_ms: 0.169796
+  type: 'test'
+  ...
+# Subtest: cloud Select all can grant every listed module without granting account administration
+ok 137 - cloud Select all can grant every listed module without granting account administration
+  ---
+  duration_ms: 0.517869
+  type: 'test'
+  ...
+# Subtest: independent variant metadata including custom sizes
+ok 138 - independent variant metadata including custom sizes
+  ---
+  duration_ms: 1.293176
+  type: 'test'
+  ...
+# Subtest: legacy defaults and explicit zero
+ok 139 - legacy defaults and explicit zero
+  ---
+  duration_ms: 0.332731
+  type: 'test'
+  ...
+# Subtest: invalid variant inputs rejected
+ok 140 - invalid variant inputs rejected
+  ---
+  duration_ms: 0.276717
+  type: 'test'
+  ...
+1..140
+# tests 140
+# suites 0
+# pass 140
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 973.101301

@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {colors,defaults,contrast,reportStyle,applyColors,colorFields} from '../src/theme-colors.js';
+import {letterhead} from '../src/letterhead.js';
+test('color defaults and validation reject unsafe CSS',()=>{assert.deepEqual(colors(),defaults);assert.equal(colors({reportHeader:'red; position:fixed'}).reportHeader,defaults.reportHeader);assert.equal(colors({lightStart:'#ABCDEF'}).lightStart,'#abcdef')});
+test('report colors independently applied with readable foreground',()=>{const html=letterhead({colors:{reportHeader:'#ffffff',reportFooter:'#000000',reportAccent:'#ab1234'}},'Report','Body');assert.match(html,/--report-header:#ffffff;--report-footer:#000000;--report-accent:#ab1234;--report-header-ink:#111111;--report-footer-ink:#ffffff/);assert.equal(contrast('#000000'),'#ffffff');assert.match(reportStyle({}),/--report-header:#29415b/)});
+test('mode palettes are separate and all picker inputs rendered',()=>{const root={dataset:{},style:{setProperty(k,v){this[k]=v}}};applyColors(root,{lightStart:'#abcdef',darkStart:'#123456'});assert.equal(root.style['--light-start'],'#abcdef');assert.equal(root.style['--dark-start'],'#123456');assert.equal(root.dataset.customColors,'yes');for(const key of Object.keys(defaults))assert.ok(colorFields({}).includes(`name="${key}"`));applyColors(root,undefined);assert.equal(root.dataset.customColors,'no')});

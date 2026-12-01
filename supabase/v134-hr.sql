@@ -1,0 +1,20 @@
+-- Run after v132. HR records are separate from the shared POS snapshot.
+begin;
+create table if not exists public.pos_hr_profiles(owner uuid primary key references public.profiles(id), name text not null default '', nic text not null default '', birthday text not null default '', phone text not null default '', "salaryType" text not null check ("salaryType" in ('Monthly','Daily')), salary numeric not null check(salary>=0), "hourRate" numeric not null check("hourRate">=0));
+create table if not exists public.pos_hr_records(id uuid primary key default gen_random_uuid(), owner uuid not null references public.profiles(id), date date not null, kind text not null check(kind in ('attendance','overtime','advance')), amount numeric not null check(amount>=0), approved boolean not null default false, check(kind <> 'overtime' or amount <=24));
+create unique index if not exists pos_hr_daily_unique on public.pos_hr_records(owner,date,kind) where kind in ('attendance','overtime');
+alter table public.pos_hr_profiles enable row level security;
+alter table public.pos_hr_records enable row level security;
+revoke all on public.pos_hr_profiles,public.pos_hr_records from anon,authenticated;
+grant select,insert,update on public.pos_hr_profiles,public.pos_hr_records to authenticated;
+drop policy if exists hr_profile_read on public.pos_hr_profiles;
+create policy hr_profile_read on public.pos_hr_profiles for select to authenticated using (public.pos_role() is not null and (owner=auth.uid() or public.pos_role()='Admin'));
+drop policy if exists hr_profile_write on public.pos_hr_profiles;
+create policy hr_profile_write on public.pos_hr_profiles for all to authenticated using(public.pos_role()='Admin') with check(public.pos_role()='Admin');
+drop policy if exists hr_record_read on public.pos_hr_records;
+create policy hr_record_read on public.pos_hr_records for select to authenticated using(public.pos_role() is not null and (owner=auth.uid() or public.pos_role()='Admin'));
+drop policy if exists hr_record_insert on public.pos_hr_records;
+create policy hr_record_insert on public.pos_hr_records for insert to authenticated with check(public.pos_role()='Admin' or (public.pos_role() is not null and owner=auth.uid() and not approved and kind in ('attendance','overtime') and date=(now() at time zone 'Asia/Colombo')::date));
+drop policy if exists hr_record_update on public.pos_hr_records;
+create policy hr_record_update on public.pos_hr_records for update to authenticated using(public.pos_role()='Admin') with check(public.pos_role()='Admin');
+commit;

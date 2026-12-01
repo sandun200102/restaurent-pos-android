@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {receiptJob} from '../src/receipt-job.js';
+import {autoReceipt} from '../src/printer-ui.js';
+const order={id:'order-1',number:'ORD-1',items:[{name:'Roll',qty:2,price:100}],total:200,syncState:'Queued',status:'Completed',keepOpen:true};
+const parts={cash:100,card:100,qr:0};
+test('automatic receipt has stable ID for pay only and pay close, confirmed marker and split payment',()=>{const a=receiptJob(order,parts),b=receiptJob({...order,keepOpen:false},parts);assert.equal(a.id,b.id);assert.equal(a.kind,'receipt');assert.equal(a.target,'billing');assert.equal(a.order.payment,'cash+card');assert.equal(a.order.syncState,undefined);assert.equal(a.order.keepOpen,true);});
+test('disabled, unset, and absent printer do not queue automatic receipts',async()=>{let calls=0;for(const setting of [null,{autoBill:false}])await autoReceipt(order,parts,{get:async()=>setting,queue:async()=>calls++});await autoReceipt(order,parts,null);assert.equal(calls,0)});
+test('enabled automatic receipts use persistent queue with the same key on replay',async()=>{const jobs=new Map();const p={get:async()=>({autoBill:true}),queue:async j=>{if(!jobs.has(j.id))jobs.set(j.id,j);return {state:'pending'}}};await autoReceipt(order,parts,p);await autoReceipt(order,parts,p);assert.equal(jobs.size,1);assert.equal(jobs.get('auto-receipt-order-1').order.total,200)});
+test('queue failure propagates so durable payment handoff can retry',async()=>{await assert.rejects(autoReceipt(order,parts,{get:async()=>({autoBill:true}),queue:async()=>{throw Error('IPC unavailable')}}),/IPC unavailable/)});

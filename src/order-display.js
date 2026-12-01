@@ -1,0 +1,2 @@
+export function orderNumber(o){const key=String(o.id||o.number||'');if(/^\d{8}$/.test(key))return key;let h=2166136261;for(const c of key){h=Math.imul(h^c.charCodeAt(0),16777619)}return String((h>>>0)%100000000).padStart(8,'0')}
+export function dateTime(o){const d=new Date(o.date);return Number.isFinite(+d)?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',dateStyle:'short',timeStyle:'short'}).format(d):''}

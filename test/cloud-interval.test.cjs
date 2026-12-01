@@ -1,0 +1,5 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {validInterval,due}=require('../electron/cloud-interval.cjs');
+test('six supported backup intervals only',()=>{for(const v of ['every','5','10','15','30','60','daily'])assert.equal(validInterval(v),true);assert.equal(validInterval('22:00'),false)});
+test('interval runs at elapsed threshold',()=>{for(const [interval,ms] of [['5',300000],['10',600000],['15',900000],['30',1800000],['60',3600000],['daily',86400000]]){const lastCloud=new Date(100000000).toISOString();assert.equal(due({interval,lastCloud,now:100000000+ms-1}),false);assert.equal(due({interval,lastCloud,now:100000000+ms}),true)}});
+test('every time only uploads changed revisions after first backup',()=>{assert.equal(due({interval:'every',lastCloud:'2026-12-01',revision:4,uploadedRevision:4}),false);assert.equal(due({interval:'every',lastCloud:'2026-12-01',revision:5,uploadedRevision:4}),true)});
+test('missing successful backup is immediately due',()=>assert.equal(due({interval:'daily',lastCloud:''}),true));

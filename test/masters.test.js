@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {masters,choices,saveMaster,removeMaster} from '../src/masters.js';
+const products=[{category:'Pizza',subcategory:'Chicken',brand:'Royal',uom:'Pcs'}];const rows=masters({products});
+test('existing products supply reference records',()=>{assert.equal(choices(rows,'subcategory','Pizza')[0].name,'Chicken');assert.equal(choices(rows,'brand')[0].name,'Royal')});
+test('duplicate names case insensitive',()=>assert.throws(()=>saveMaster(rows,{id:'new',kind:'category',name:' pizza '}),/Duplicate/));
+test('subcategory parent must exist',()=>assert.throws(()=>saveMaster(rows,{id:'new',kind:'subcategory',name:'Fish',parent:'Missing'}),/category/));
+test('used records cannot be deleted',()=>assert.throws(()=>removeMaster(rows,rows.find(x=>x.kind==='category').id,products),/in use/));
+test('inactive records hidden but current retained',()=>{const r=rows.find(x=>x.kind==='brand');const next=saveMaster(rows,{...r,active:false},products);assert.equal(choices(next,'brand').length,0);assert.equal(choices(next,'brand','','Royal').length,1)});
+test('unused record can be created edited deleted',()=>{let r=saveMaster(rows,{id:'x',kind:'brand',name:'New'});r=saveMaster(r,{id:'x',kind:'brand',name:'Other'});assert.equal(removeMaster(r,'x',products).length,rows.length)});
+test('catalog scopes filter new product selections',()=>{const r=saveMaster(rows,{id:'x',kind:'brand',name:'New',productTypes:['Resale','Pre-made']});assert.equal(choices(r,'brand','','','Made to Order').some(x=>x.id==='x'),false);assert.equal(choices(r,'brand','','','Resale').some(x=>x.id==='x'),true)});
+test('catalog requires valid nonempty scopes',()=>{for(const types of [[],['bad']])assert.throws(()=>saveMaster(rows,{id:'x',kind:'brand',name:'New',productTypes:types}),/product type/)});
+test('cannot remove scope used by existing product',()=>{const r=rows.find(x=>x.kind==='brand');assert.throws(()=>saveMaster(rows,{...r,productTypes:['Resale']},products),/in use/)});
+test('deleted unused default UOM does not reappear',()=>{const r=rows.find(x=>x.name==='Gram');const next=removeMaster(rows,r.id,products);assert.equal(masters({products,settings:{masters:next}}).some(x=>x.id===r.id),false)});

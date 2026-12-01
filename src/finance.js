@@ -1,0 +1,18 @@
+import {round} from './business.js';
+export const day=value=>{if(!value)return '';if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;const d=new Date(value);return Number.isNaN(+d)?'':new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Colombo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
+const num=v=>Number.isFinite(Number(v))?Number(v):0;
+export const confirmed=o=>o.status==='Completed'&&!o.syncState;
+export function report(state,from='',to='',group='day'){
+ const inside=v=>{const s=day(v);return !!s&&(!from||s>=from)&&(!to||s<=to)};
+ const paid=state.orders.filter(o=>confirmed(o)&&inside(o.paidAt||o.date));const expenses=[...(state.expenses||[]),...(state.hrExpenses||[])].filter(e=>inside(e.date));
+ const sum=(rows,f)=>round(rows.reduce((a,r)=>a+num(f(r)),0));const sales=sum(paid,o=>o.total),cost=sum(paid,o=>o.recipeCost),expense=sum(expenses,e=>e.amount);
+ const products=new Map(),periods=new Map();let missing=0;
+ for(const o of paid){const date=day(o.paidAt||o.date);let bucket=date;if(group==='month')bucket=date.slice(0,7);if(group==='year')bucket=date.slice(0,4);if(group==='week'){const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);bucket=d.toISOString().slice(0,10)};const p=periods.get(bucket)||{period:bucket,orders:0,sales:0,cost:0};p.orders++;p.sales=round(p.sales+num(o.total));p.cost=round(p.cost+num(o.recipeCost));periods.set(bucket,p);
+ const lines=o.items||[];let allocated=0;let discountAllocated=0;const gross=sum(lines,i=>num(i.qty)*num(i.price));const historical=lines.length>0&&lines.every(i=>i.lineCost!=null&&Number.isFinite(Number(i.lineCost)));if(!historical)missing++;
+ for(const [index,i] of lines.entries()){const lineGross=round(num(i.qty)*num(i.price));const last=index===lines.length-1;const ratio=gross?lineGross/gross:0;const discount=last?round(num(o.discount)-discountAllocated):round(num(o.discount)*ratio);discountAllocated+=discount;const lineCost=historical?num(i.lineCost):last?round(num(o.recipeCost)-allocated):round(num(o.recipeCost)*ratio);allocated+=lineCost;const key=JSON.stringify([i.id||i.name,i.variant]);const r=products.get(key)||{name:i.name,variant:i.variant,qty:0,revenue:0,cost:0,estimated:false};r.qty+=num(i.qty);r.revenue=round(r.revenue+lineGross-discount);r.cost=round(r.cost+lineCost);r.estimated ||= !historical||i.costKnown===false;products.set(key,r);}
+ }
+ const stock=(state.inventory||[]).map(i=>({name:i.name,unit:i.unit,quantity:num(i.quantity),cost:num(i.cost),value:round(num(i.quantity)*num(i.cost))}));
+ return {paid,expenses,sales,cost,expense,gross:round(sales-cost),net:round(sales-cost-expense),discount:sum(paid,o=>o.discount),service:sum(paid,o=>o.service),cash:sum(paid,o=>o.paymentParts?.cash),card:sum(paid,o=>o.paymentParts?.card),qr:sum(paid,o=>o.paymentParts?.qr),stock,stockValue:sum(stock,i=>i.value),missing,unknown:paid.filter(o=>o.recipeCost==null||!o.items?.length||o.items.some(i=>i.costKnown===false)).length,legacy:paid.filter(o=>!o.paidAt||!o.paymentParts).length,products:[...products.values()].map(r=>({...r,profit:round(r.revenue-r.cost),margin:r.revenue?round((r.revenue-r.cost)/r.revenue*100):null})),periods:[...periods.values()].sort((a,b)=>a.period.localeCompare(b.period))};
+}
+export function shiftTotals(orders,owner,start,end){const rows=orders.filter(o=>confirmed(o)&&o.paidBy===owner&&o.paidAt&&Date.parse(o.paidAt)>=Date.parse(start)&&Date.parse(o.paidAt)<=Date.parse(end));return Object.fromEntries(['cash','card','qr'].map(k=>[k,round(rows.reduce((a,o)=>a+num(o.paymentParts?.[k]),0))]));}
+export function amount(v){const n=Number(v);if(v===''||v==null||!Number.isFinite(n)||n<0||n>1e9||round(n)!==n)throw Error('Enter a nonnegative amount with at most two decimals');return n;}

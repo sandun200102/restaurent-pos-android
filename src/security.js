@@ -1,0 +1,9 @@
+export const roles=['Admin','Manager','Cashier','Waiter','Chef','Accountant'];
+const grants={Admin:['*'],Manager:['Supplier Management','Catalog Management','Menu','Orders','KOT Board','Customers','Products','Stock','Inventory','Recipes','Tables','Reports','Home','Config','Expenses','HR','Settlements','Audit Logs','place','pay','cancel','status','print','edit','discount','export'],Cashier:['Settlements','Menu','Orders','Customers','Home','place','pay','print','edit:Customers'],Waiter:['Menu','Orders','place','print'],Chef:['KOT Board','status'],Accountant:['Reports','Expenses','Settlements','Home','export','edit:Expenses']};
+export function can(role,p){if(['Chefs','edit:Chefs','Suppliers','edit:Suppliers','Goods Received (GRN)','Goods Issued (GIN)','Production'].includes(p))return false;return !!grants[role]?.some(x=>x==='*'||x===p)}
+export function actionPermission(a,v){if(a==='nav')return v;if(a==='active')return 'Orders';if(a==='status')return v.endsWith('|Canceled')?'cancel':'status';if(a==='edit')return 'edit:'+v.split('|')[0];if(['place','pay','print','export'].includes(a))return a;if(a==='recipeRemove')return 'Recipes';if(a==='sync')return 'Cloud';if(a==='userSave')return 'Users';if(['add','minus','table','type','cat'].includes(a))return 'Menu';return null}
+export function allowed(role,p){return can(role,p)||(p?.startsWith('edit:')&&can(role,'edit')&&can(role,p.slice(5)))}
+export async function hashPassword(password,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:600000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join('')}
+
+// The administrator uses the business overview and HR, not employee self-service.
+export function personalDashboard(role){return !!role && role!=='Admin';}

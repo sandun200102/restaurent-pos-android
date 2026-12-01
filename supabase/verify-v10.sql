@@ -1,0 +1,5 @@
+-- Read-only inspection in Supabase SQL Editor. No test data is written.
+select c.relname,c.relrowsecurity as rls_enabled,has_table_privilege('anon',c.oid,'SELECT') as anon_read,has_table_privilege('authenticated',c.oid,'INSERT') as client_insert,has_table_privilege('authenticated',c.oid,'UPDATE') as client_update from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('profiles','orders','audit_events','pos_shared','pos_signal','pos_commands') order by c.relname;
+select p.oid::regprocedure as rpc,p.prosecdef as security_definer,has_function_privilege('anon',p.oid,'EXECUTE') as anon_execute,has_function_privilege('authenticated',p.oid,'EXECUTE') as authenticated_execute,p.proconfig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('pos_role','pos_pull','pos_commit','pos_transaction','pos_shift') order by p.proname;
+select id,public,file_size_limit from storage.buckets where id='product-images';
+select * from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='pos_signal';

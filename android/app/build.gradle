@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'lk.aurevix.restaurant'
+ compileSdk 35
+ defaultConfig { applicationId 'lk.aurevix.restaurant'; minSdk 26; targetSdk 34; versionCode 218; versionName '2.1.8-android' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+tasks.named('preBuild').configure {
+ doFirst {
+  def f = file('src/main/assets/developer-build.json')
+  if (!f.exists()) throw new GradleException('Developer verifier missing: run npm run android:prepare')
+  def c = new groovy.json.JsonSlurper().parse(f)
+  if (!(c.salt ==~ /[a-f0-9]{64}/) || !(c.hash ==~ /[a-f0-9]{64}/)) throw new GradleException('Invalid developer verifier')
+ }
+}

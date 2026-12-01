@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {cashDetails} from '../src/business.js';
+import {payCommand,overlay} from '../src/offline.js';
+import {receiptJob} from '../src/receipt-job.js';
+import format from '../electron/print-format.cjs';
+import layout from '../electron/ticket-layout.cjs';
+const o={id:'12345678',number:'ORD-1',type:'Dine In',date:'2026-11-29T12:00:00Z',items:[{name:'Rice',qty:1,price:350}],total:350,status:'Pending'};
+test('cash tender validates optional input and split payment change',()=>{assert.deepEqual(cashDetails(350,'500'),{cashTendered:500,changeAmount:150});assert.deepEqual(cashDetails(100,'500'),{cashTendered:500,changeAmount:400});assert.deepEqual(cashDetails(350,''),{});for(const x of ['349','500.001','Infinity','NaN'])assert.throws(()=>cashDetails(350,x));});
+test('command and overlay retain tender without affecting allocated payment',()=>{const c=payCommand(o,{cash:100,card:250,qr:0,tendered:'500'});assert.deepEqual(c.body.parts,{cash:100,card:250,qr:0});const paid=overlay({orders:[o]},[c]).orders[0];assert.equal(paid.changeAmount,400);assert.equal(receiptJob(paid,c.body.parts).order.cashTendered,500);});
+test('receipt formats show tender and change but KOT and legacy receipts do not',()=>{const order={...o,...cashDetails(350,500)};const job={id:'r',kind:'receipt',order};assert.ok(format.lines(job).includes('Cash tendered Rs 500.00'));assert.ok(format.lines(job,'si').includes('Change Rs 150.00'));assert.match(layout.ticketHtml(job,{paper:'58mm'}),/Cash tendered.*500\.00.*Change.*150\.00/);assert.doesNotMatch(layout.ticketHtml({...job,kind:'kot'},{paper:'58mm'}),/Cash tendered/);assert.doesNotMatch(layout.ticketHtml({...job,order:o},{paper:'58mm'}),/Cash tendered/);});
