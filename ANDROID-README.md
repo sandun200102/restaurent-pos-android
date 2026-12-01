@@ -38,3 +38,15 @@ The original business tests and Android ESC/POS parity tests were run in Node. N
 
 ## Android 2.2.0: Bluetooth and phone layout
 Printer Settings > Billing or Kitchen > Mode: bluetooth > Scan Bluetooth devices. Allow Nearby devices (Android 12+) or location permission for discovery on older Android, enable Bluetooth, then select the printer and Connect / Save. If pairing is required, pair in Android Bluetooth Settings and scan again. Test printer sends an ESC/POS ticket. Classic RFCOMM SPP only; BLE-only printers are not supported. Discovery lists nearby Bluetooth Classic devices, not exclusively printers. Connection is verified at save and reopened for every print job. LAN printing remains available. Phone layout uses two product columns and Products/Cart shortcuts. Existing 148 Node tests pass; native compilation and real-device testing are pending. GitHub Actions uses preinstalled Android command-line tools to avoid obsolete tools package. Keep POS_DEVELOPER_PASSWORD repository secret.
+
+## V2.2.1 Android UI and receipt update
+- Phone: two-column menu, horizontal category and full module navigation, bottom quick navigation, persistent View Bill / Products controls. Tablet landscape: categories, products and bill side by side; action strip underneath.
+- Pay & Close opens and scrolls to the payment panel; after successful payment the app returns to the draft billing panel. Existing order permissions and payment validation remain in place.
+- Billing printer defaults to the new compact raster receipt with configured logo (or shop branding), shop contact, existing eight-digit order reference, item amounts, totals, payment breakdown and footer. Compatibility text is available for printers that cannot print ESC/POS bitmaps. KOT remains text on Android. Raster support depends on printer firmware; no USB OTG support added. The existing eight-digit reference is not a new sequential invoice counter.
+- Workflow uses the preinstalled Android SDK instead of setup-android v3. Replace old workflows with `.github/workflows/android.yml`; run a new workflow from the updated branch. Keep POS_DEVELOPER_PASSWORD secret.
+- Frontend is vanilla JavaScript + Vite, not React. Automated tests cover business rules and receipt markup, not device UI or physical print output.
+
+### V2.2.2 Android navigation and input update
+- Single-line Android header: back, configured shop logo and name, vertical overflow menu. Phone bottom navigation retained; other permitted modules are in the overflow menu. Tablet overflow includes all permitted modules.
+- Dynamic forms and inputs request autocomplete, autocorrect, capitalization and spellcheck off. Android WebView disables autofill and requests no IME suggestions or personalized learning. Third-party keyboard apps may ignore IME hints; built-in POS product/customer search is unchanged.
+- Existing V2.2.1 receipt, Bluetooth printing, database and build-time developer verification unchanged. APK and real-device testing still required.
