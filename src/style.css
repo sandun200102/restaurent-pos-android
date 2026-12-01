@@ -190,3 +190,40 @@ dialog:not(.product-editor){max-width:calc(100vw - 32px);max-height:90vh;overflo
 :root[data-custom-colors=yes] .highlight-bill{border-color:#22c55e}
 }
 @media print{.official-sheet .official-top{background:var(--report-header,#29415b)!important;color:var(--report-header-ink,#fff)!important}.official-sheet .official-footer{background:var(--report-footer,#29415b)!important;color:var(--report-footer-ink,#fff)!important}.official-sheet .official-footer span:last-child{color:inherit!important}.official-sheet .official-contact{border-color:var(--report-accent,#b49a46)}.official-sheet .official-content h2{color:#172a3d}.official-sheet .official-top strong{color:inherit!important}}
+/* Android phone layout: preserve desktop/tablet palette and controls. */
+.mobile-pos-jump{display:none}
+@media screen and (max-width:800px){
+html[data-android=yes],html[data-android=yes] body{max-width:100%;overflow-x:hidden}
+[data-android=yes] #app{width:100%;min-width:0;max-width:100%}
+[data-android=yes] .royal-header{position:relative;display:flex;flex-wrap:wrap;height:auto;min-width:0;padding:8px;gap:6px}
+[data-android=yes] .royal-header nav{order:3;flex:0 0 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;min-width:0;gap:6px}
+[data-android=yes] .royal-header nav button{flex:0 0 auto;white-space:nowrap;min-height:44px}
+[data-android=yes] .royal-header .brand{flex:1;min-width:0;max-width:100%}
+[data-android=yes] #app .pos.pos-layout-right{height:auto!important;max-height:none!important;overflow:visible!important;padding:8px;gap:8px;min-width:0}
+[data-android=yes] .mobile-pos-jump{display:flex;position:sticky;top:0;z-index:4;order:-1;gap:6px;padding:6px;background:var(--surface);border-radius:8px}
+[data-android=yes] .mobile-pos-jump button{flex:1;min-height:44px;min-width:0}
+[data-android=yes] .pos .categories{display:flex!important;flex-direction:row!important;overflow-x:auto!important;max-height:none!important;width:100%;gap:6px}
+[data-android=yes] .pos .categories button{flex:0 0 auto;min-height:44px;white-space:nowrap}
+[data-android=yes] .pos :is(.menu-center,.product-scroll,.billing-panel){width:100%;min-width:0;height:auto!important;max-height:none!important;overflow:visible!important;scroll-margin-top:66px}
+[data-android=yes] .pos .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+[data-android=yes] .products article{min-width:0}
+[data-android=yes] .products .photo{height:clamp(90px,30vw,160px)}
+[data-android=yes] .products h4{height:auto!important;white-space:normal;overflow-wrap:anywhere;padding:8px}
+[data-android=yes] .products .variant{display:flex;flex-wrap:wrap;gap:4px;padding:6px;min-width:0}
+[data-android=yes] .products .variant>span:first-child{flex:1 0 100%}
+[data-android=yes] .products .variant button{min-width:44px;min-height:44px;padding:6px}
+[data-android=yes] .billing-panel .cart{max-height:340px;min-height:80px;overflow:auto}
+[data-android=yes] .billing-panel :is(.customer-row,.order-types,.bill-actions,.table-chef){flex-wrap:wrap;min-width:0}
+[data-android=yes] .billing-panel input:not([type=checkbox]),[data-android=yes] .billing-panel select{min-width:0;max-width:100%}
+[data-android=yes] :is(main,dialog.inline-workspace[open]){width:100%!important;max-width:100%!important;min-width:0!important;padding:12px!important;margin:0!important}
+[data-android=yes] dialog:not(.inline-workspace){width:calc(100% - 16px);min-width:0!important;max-width:calc(100% - 16px);padding:12px;max-height:90dvh;overflow:auto}
+[data-android=yes] :is(.printer-settings-form,.printer-status-strip,.color-settings,.login-shell){grid-template-columns:minmax(0,1fr)!important;min-width:0}
+[data-android=yes] :is(.printer-card,.printer-business-card,.login-card,.login-brand){min-width:0;max-width:100%;padding:12px}
+[data-android=yes] .printer-settings-form .span-2{grid-column:1/-1}
+[data-android=yes] .printer-settings-form [hidden]{display:none!important}
+[data-android=yes] :is(.printer-actions,.printer-target-switch,.printer-section-title){flex-wrap:wrap;gap:8px}
+[data-android=yes] .printer-actions button{min-height:44px;white-space:normal}
+[data-android=yes] .management-table{max-width:100%;overflow-x:auto!important}
+[data-android=yes] .login-page{height:auto!important;min-height:100dvh;padding:12px;overflow:auto}
+[data-android=yes] input,[data-android=yes] select{font-size:16px;max-width:100%}
+}
