@@ -1,3 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {raw} from '../src/android-raw.js';import original from '../electron/print-format.cjs';
 const order={id:'12345678',number:'12345678',date:'2026-12-01T12:00:00Z',shopName:'Aurevix Restaurant POS',type:'Dine In',items:[{qty:2,name:'Tea',variant:'Regular',price:150}],subtotal:300,discount:0,service:0,total:300,payment:'cash',paymentParts:{cash:300},designCompany:'Aurevix Solutions'};
-for(const kind of ['receipt','kot','test','drawer'])for(const paper of ['58mm','80mm'])test(`Android ESC/POS ${kind} ${paper} matches desktop text bytes`,()=>{const j={id:'job-'+kind,kind,order};assert.deepEqual(Buffer.from(raw(j,paper,true)),original.raw(j,paper,true))});
+for(const kind of ['receipt','kot','test','drawer'])for(const paper of ['58mm','80mm'])test(`Android ESC/POS ${kind} ${paper} valid text bytes and extended KOT feed`,()=>{const j={id:'job-'+kind,kind,order};const expected=original.raw(j,paper,true);if(kind==='kot'){assert.deepEqual(Buffer.from(raw(j,paper,true)),Buffer.concat([expected.subarray(0,-3),Buffer.alloc(5,10),expected.subarray(-3)]))}else assert.deepEqual(Buffer.from(raw(j,paper,true)),expected)});
+
+test('KOT without cutter feeds eight blank lines',()=>{assert.deepEqual([...raw({id:'kot-feed',kind:'kot',order},'58mm',false).slice(-8)],Array(8).fill(10))});

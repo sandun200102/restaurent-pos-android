@@ -52,7 +52,7 @@ export function raw(job,paper='80mm',cut=true){
    chunks.push(b(29,40,107,4,0,49,65,50,0),b(29,40,107,3,0,49,67,4),b(29,40,107,3,0,49,69,48),b(29,40,107,n%256,Math.floor(n/256),49,80,48),q,b(29,40,107,3,0,49,81,48));
   }
  }
- chunks.push(Buffer.from(job.kind==='receipt'?'\n\n\n\n':'\n\n\n'));
+ chunks.push(Buffer.from(job.kind==='receipt'?'\n\n\n\n':job.kind==='kot'?'\n'.repeat(8):'\n\n\n'));
  if(cut)chunks.push(b(29,86,0));
  return Buffer.concat(chunks);
 }

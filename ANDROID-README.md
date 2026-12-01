@@ -50,3 +50,16 @@ Printer Settings > Billing or Kitchen > Mode: bluetooth > Scan Bluetooth devices
 - Single-line Android header: back, configured shop logo and name, vertical overflow menu. Phone bottom navigation retained; other permitted modules are in the overflow menu. Tablet overflow includes all permitted modules.
 - Dynamic forms and inputs request autocomplete, autocorrect, capitalization and spellcheck off. Android WebView disables autofill and requests no IME suggestions or personalized learning. Third-party keyboard apps may ignore IME hints; built-in POS product/customer search is unchanged.
 - Existing V2.2.1 receipt, Bluetooth printing, database and build-time developer verification unchanged. APK and real-device testing still required.
+
+## V2.2.3 changes
+- Android quantity controls centered; green gradient add and View Bill buttons; fixed phone header; restricted overflow menu, with primary navigation retained on phones and tablets.
+- KOT feeds eight blank lines before cutting (previously three); existing kitchen routing unchanged.
+- Receipt bitmap uses 16-row ESC/POS bands, Bluetooth writes are paced, and print jobs are serialized. Compatibility text remains available in Config > Printer Settings if the printer cannot handle raster. Test a receipt and KOT on the physical printer before deployment. A failed print can be retried manually after checking paper; no automatic duplicate print.
+- GitHub workflow is `.github/workflows/android.yml` (Build Android APK V2.2.3); remove older duplicate Android workflows before starting a fresh run.
+- Android APK and physical printer not tested in this environment.
+
+## V2.2.4 changes
+- Android launcher icon replaced with supplied chef/POS logo; exterior white background removed, transparent PNG.
+- Products management uses compact cards on phones, responsive filters and product editor; tablet retains scrollable table.
+- Existing shop branding remains independent from the launcher icon.
+- Existing 153 Node tests pass. Android compilation and on-device UI not verified.

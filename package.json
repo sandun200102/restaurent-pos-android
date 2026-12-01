@@ -1,6 +1,6 @@
 {
   "name": "new-royal-cafe-pos",
-  "version": "2.2.2",
+  "version": "2.2.4",
   "private": true,
   "type": "module",
   "scripts": {
