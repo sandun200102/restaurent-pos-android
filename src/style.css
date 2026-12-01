@@ -361,3 +361,23 @@ html[data-android=yes],html[data-android=yes] body{overflow-x:clip}
 [data-android=yes] .product-management-table table{min-width:760px}
 [data-android=yes] .product-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Android 2.2.5: scroll search, active orders, filters and pagination with food cards. */
+@media screen and (max-width:800px){
+[data-android=yes] .pos .menu-toolbar{position:static;top:auto;z-index:auto;flex:0 0 auto}
+}
+@media screen and (min-width:801px){
+[data-android=yes] .pos .menu-center{overflow-y:auto;overflow-x:hidden;min-height:0}
+[data-android=yes] .pos .menu-toolbar{position:static;top:auto;z-index:auto;flex:0 0 auto}
+[data-android=yes] .pos .product-scroll{flex:0 0 auto;overflow:visible}
+}
+
+/* Android 2.2.6: retain both navigation shortcuts at every screen width. */
+@media screen {
+[data-android=yes] .mobile-pos-jump{display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:stretch;box-sizing:border-box;gap:6px}
+[data-android=yes] .mobile-pos-jump #jumpProducts{display:flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:auto;min-width:88px;max-width:35%;padding:6px 10px;font-size:clamp(12px,3.5vw,16px);white-space:nowrap;background:var(--input);color:var(--ink);border:1px solid var(--line)}
+[data-android=yes] .mobile-pos-jump #jumpCart{display:block!important;flex:1 1 0!important;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:clamp(12px,3.5vw,16px)}
+}
+@media screen and (max-width:800px){
+[data-android=yes] .pos .menu-center,[data-android=yes] .pos .billing-panel{scroll-margin-top:76px}
+}
