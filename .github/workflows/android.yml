@@ -6,8 +6,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
 
     steps:
       - name: Checkout Source Code
@@ -23,9 +23,45 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate Developer Password
+        env:
+          POS_DEVELOPER_PASSWORD: ${{ secrets.POS_DEVELOPER_PASSWORD }}
+        run: |
+          if [ "${#POS_DEVELOPER_PASSWORD}" -lt 12 ]; then
+            echo "::error::Developer password must contain at least 12 characters."
+            exit 1
+          fi
+          echo "Developer password configured successfully."
+
+      - name: Configure Preinstalled Android SDK
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDK_MANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+
+          test -x "$SDK_MANAGER"
+
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+
+          "$SDK_MANAGER" --version
+
+          set +o pipefail
+          yes | "$SDK_MANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null
+          set -o pipefail
+
+          "$SDK_MANAGER" --sdk_root="$SDK_ROOT" --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+          echo "Android SDK setup completed."
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
@@ -39,9 +75,9 @@ jobs:
         run: npm run build
 
       - name: Prepare Android App
-        run: npm run android:prepare
         env:
           POS_DEVELOPER_PASSWORD: ${{ secrets.POS_DEVELOPER_PASSWORD }}
+        run: npm run android:prepare
 
       - name: Build Android APK
         run: gradle -p android :app:assembleDebug --no-daemon --stacktrace
