@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
  namespace 'lk.aurevix.restaurant'
  compileSdk 35
- defaultConfig { applicationId 'lk.aurevix.restaurant'; minSdk 26; targetSdk 34; versionCode 226; versionName '2.2.6-android' }
+ defaultConfig { applicationId 'lk.aurevix.restaurant'; minSdk 26; targetSdk 34; versionCode 227; versionName '2.2.7-android' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 

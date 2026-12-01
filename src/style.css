@@ -381,3 +381,90 @@ html[data-android=yes],html[data-android=yes] body{overflow-x:clip}
 @media screen and (max-width:800px){
 [data-android=yes] .pos .menu-center,[data-android=yes] .pos .billing-panel{scroll-margin-top:76px}
 }
+
+/* Android 2.2.7: Orders and all management/config workspaces.
+   Keep the existing POS menu, printer output and desktop layout intact. */
+@media screen {
+  [data-android=yes] .mobile-table-scroll{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+  [data-android=yes] .mobile-table-scroll:focus-visible{outline:2px solid #60a5fa;outline-offset:-2px}
+}
+@media screen and (max-width:800px){
+  html[data-android=yes]{scroll-padding-top:76px;scroll-padding-bottom:84px}
+  [data-android=yes] :is(.management-page,dialog.inline-workspace[open]){max-width:100%!important;min-width:0!important;width:100%!important;padding:12px 10px 20px!important;overflow:visible!important;box-sizing:border-box}
+  [data-android=yes] dialog.inline-workspace[open]{margin:0!important;scroll-margin-top:68px;border-radius:0;border-width:0}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(section,article,form,fieldset,label,div){min-width:0;max-width:100%}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(h1,h2,h3,h4,p,small,label,legend,strong){overflow-wrap:anywhere}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) h1{font-size:clamp(21px,5.8vw,27px);line-height:1.2;margin-bottom:12px}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) h2{font-size:clamp(17px,4.7vw,22px);line-height:1.25}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) form{width:100%;max-width:none}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=color]),select,textarea){min-width:0;max-width:100%;width:100%;min-height:44px;font-size:16px;box-sizing:border-box}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) input[type=file]{padding:8px;font-size:13px}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(input[type=checkbox],input[type=radio]){flex:none;width:20px;height:20px;accent-color:#168b58}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(.line,.table-tools,.supplier-tools,.printer-actions,.printer-section-title,.report-section-heading,.report-actions,.home-orders-head,.editor-heading,.editor-footer,.hr-row-actions,.edit-order-head,.active-modal-head){flex-wrap:wrap;gap:8px;min-width:0}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(.line,.table-tools,.printer-actions,.hr-row-actions) > button{flex:1 1 110px}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(.line,.table-tools,.printer-actions) > :is(input,select,label,form){flex:1 1 140px;min-width:0}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(.editor-grid,.editor-fields,.workspace-form,.master-form,.user-management-grid,.user-fields,.user-permission-grid,.user-permission-groups,.permission-workspace,.supplier-grid,.supplier-contact,.hr-directory,.hr-card,.stock-workflow-tabs,.workflow-cards,.active-order-grid,.home-order-grid,.ordergrid,.kitchen-grid,.kitchen-history-grid,.settlement-metrics,.printer-settings-form,.printer-status-strip,.color-settings){grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(.editor-fields,.workspace-form,.master-form,.finance-filters,.management-filters,.stock-workflow .editor-fields,.hr-page #hrSelect){padding:12px;gap:10px;align-items:stretch}
+  [data-android=yes] :is(.management-page,dialog:not(:has(.receipt))) :is(.workspace-form,.finance-filters,.management-filters){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;margin-bottom:14px}
+  [data-android=yes] :is(.workspace-form,.finance-filters,.management-filters) > :is(.line,form,fieldset,h2,h3,p),[data-android=yes] .order-filters > input[name=keyword]{grid-column:1/-1}
+  [data-android=yes] :is(.workspace-form,.finance-filters,.management-filters) > label{min-width:0!important;max-width:100%}
+  [data-android=yes] .order-filters > .line button{flex:1 1 0;padding:9px 4px;font-size:12px}
+  [data-android=yes] .order-filters > :is(input,select){max-width:100%;min-width:0!important}
+  [data-android=yes] .order-filters > button[data-act="nav:Menu"]{grid-column:1/-1}
+  [data-android=yes] :is(.overview-metrics,.directory-overview,.home-metrics,.report-dashboard>.report-cards,.user-management .user-metrics,.catalog-cards){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-bottom:14px}
+  [data-android=yes] :is(.overview-metrics,.directory-overview,.report-cards) article{padding:12px!important;min-height:80px;min-width:0}
+  [data-android=yes] :is(.overview-metrics,.directory-overview,.report-cards) article h2{font-size:clamp(16px,4.5vw,22px)!important;overflow-wrap:anywhere}
+  [data-android=yes] .config-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  [data-android=yes] .config-tile{min-height:0;justify-content:space-between;padding:12px 8px!important;gap:10px!important}
+  [data-android=yes] .config-tile-head{flex-direction:column;text-align:center;align-items:center}
+  [data-android=yes] .config-tile :is(h2,p){overflow-wrap:anywhere}
+  [data-android=yes] .config-tile button{margin-top:auto}
+  [data-android=yes] :is(.user-panel,.hr-page .hr-card,.workspace-card,.supplier-detail,.printer-business-card,.printer-card,.detail-card,.report-section,.master-section){padding:12px!important;min-width:0;max-width:100%}
+  [data-android=yes] .manual-access .user-permission-groups{grid-template-columns:1fr!important}
+  [data-android=yes] .user-check{min-height:44px;overflow-wrap:anywhere}
+  [data-android=yes] .report-tabs{gap:4px;padding:4px}
+  [data-android=yes] .report-tabs button{font-size:12px;padding:8px 3px;min-width:0}
+  [data-android=yes] .finance-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  [data-android=yes] .finance-bar>div{grid-column:1/-1;grid-row:2}
+  [data-android=yes] .printer-target-switch button{min-width:0;flex:1 1 0}
+  [data-android=yes] .color-settings .color-control{flex-wrap:wrap}
+  [data-android=yes] .color-settings input[type=color]{min-height:44px;max-width:80px}
+  [data-android=yes] .mobile-table-scroll>table:not(.mobile-record-table){min-width:480px;margin:0;table-layout:auto}
+  [data-android=yes] .mobile-table-scroll>table:not(.mobile-record-table) :is(td,th){padding:10px 8px;overflow-wrap:anywhere;white-space:normal}
+  [data-android=yes] .mobile-table-scroll>table:not(.mobile-record-table) button{min-width:64px}
+  [data-android=yes] .mobile-record-table,[data-android=yes] .mobile-record-table tbody{display:block;width:100%;min-width:0!important;max-width:100%;background:transparent;margin:0}
+  [data-android=yes] .mobile-record-table thead,[data-android=yes] .mobile-record-header{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+  [data-android=yes] .mobile-record-table tr:not(.mobile-record-header){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;margin:0 0 9px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  [data-android=yes] .mobile-record-table td{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:0!important;border:0;white-space:normal;overflow-wrap:anywhere;font-size:14px;text-align:left!important}
+  [data-android=yes] .mobile-record-table td::before{content:attr(data-mobile-label);font-size:11px;font-weight:600;color:var(--muted)}
+  [data-android=yes] .mobile-record-table td:last-child{grid-column:1/-1}
+  [data-android=yes] .mobile-record-table td:last-child button{width:100%}
+  [data-android=yes] .mobile-record-table .mobile-record-empty td{grid-column:1/-1}
+  [data-android=yes] .mobile-record-table .mobile-record-empty td::before{content:none}
+  [data-android=yes] .orders-workspace .mobile-record-table td:nth-child(6){font-weight:800}
+  [data-android=yes] .orders-workspace .mobile-record-table td:last-child button{font-size:16px}
+  [data-android=yes] .hr-grid .mobile-record-table td:first-child{min-width:0;grid-column:1/-1}
+  [data-android=yes] .hr-grid .mobile-record-table input[type=number]{min-width:0;max-width:100%}
+  [data-android=yes] .hr-grid .mobile-record-table input[type=checkbox]{align-self:flex-start}
+  [data-android=yes] .hr-grid .mobile-record-table td:last-child .hr-row-actions{width:100%}
+  [data-android=yes] .hr-grid #hrGridDate input{min-width:0}
+  [data-android=yes] .compact-edit-order #appendOrderForm{grid-template-columns:minmax(0,1fr)!important}
+  [data-android=yes] .compact-edit-order .edit-order-head{position:static}
+  [data-android=yes] :is(.detail-meta,.detail-totals){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  [data-android=yes] dialog.inline-workspace[open] .dialog-close-bar{position:static;justify-content:flex-end}
+  [data-android=yes] .management-page:has(.product-management-table) .workflow-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  [data-android=yes] .product-management-table .product-record td button{min-width:0}
+}
+@media screen and (max-width:360px){
+  [data-android=yes] :is(.workspace-form,.finance-filters,.management-filters){grid-template-columns:minmax(0,1fr)!important}
+  [data-android=yes] .config-tile h2{font-size:14px}
+  [data-android=yes] .config-tile p{font-size:11px}
+}
+@media screen and (min-width:801px) and (max-width:1200px){
+  [data-android=yes] .management-page{padding:12px;min-width:0;max-width:100%}
+  [data-android=yes] .config-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  [data-android=yes] .config-tile{padding:16px;min-height:0}
+  [data-android=yes] .manual-access .user-permission-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-android=yes] .mobile-table-scroll>table{min-width:540px}
+}
