@@ -22,3 +22,32 @@ export function receiptRaster(pixels,width,height,cut=false){
  if(![384,576].includes(width)||!Number.isInteger(height)||height<1||pixels.length!==width*height*4)throw Error('Invalid receipt bitmap');
  const stride=width/8,chunks=[27,64,27,97,0];for(let start=0;start<height;start+=16){const h=Math.min(16,height-start);chunks.push(29,118,48,0,stride&255,stride>>8,h&255,h>>8);for(let row=0;row<h;row++)for(let x=0;x<width;x+=8){let byte=0;for(let bit=0;bit<8;bit++){const p=((start+row)*width+x+bit)*4;if((pixels[p]+pixels[p+1]+pixels[p+2])/3<160)byte|=128>>bit}chunks.push(byte)}}chunks.push(10,10,10,10);if(cut)chunks.push(29,86,0);return Uint8Array.from(chunks);
 }
+
+// Native font receipt, with only the optional logo sent as raster data.
+const asciiReceipt=v=>String(v??'').replace(/×/g,'x').replace(/·/g,'-').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[\x00-\x1f\x7f]/g,' ');
+export function canUseNativeReceipt(o){return receiptRows(o).every(r=>[r.text,r.right].every(v=>/^[\x20-\x7e]*$/.test(asciiReceipt(v))))}
+export function nativeReceipt(o,s={},logoBytes=new Uint8Array()){
+ if(!canUseNativeReceipt(o))throw Error('Receipt contains text requiring raster printing');
+ const width=s.paper==='58mm'?32:48, out=[27,64,27,77,0,27,97,0];
+ const text=v=>{for(const c of v)out.push(c.charCodeAt(0))};
+ const wrap=(v,n)=>{const a=[];for(let i=0;i<v.length;i+=n)a.push(v.slice(i,i+n));return a.length?a:['']};
+ if(logoBytes.length){out.push(27,97,1);for(const b of logoBytes)out.push(b);out.push(27,97,0)}
+ for(const r of receiptRows(o)){
+  if(r.style==='rule'||r.style==='solid'){text((r.style==='rule'?'-':'=').repeat(width)+'\n');continue}
+  const center=['center','shop','number','heading'].includes(r.style),big=r.style==='number',bold=['shop','number','heading','total','bold'].includes(r.style),n=big?Math.floor(width/2):width;
+  out.push(27,97,center?1:0,27,69,bold?1:0,29,33,big?17:0);
+  const left=asciiReceipt(r.text),right=asciiReceipt(r.right);
+  if(r.right!==undefined&&right.length<n-2){const lines=wrap(left,n-right.length-1);text(lines[0].padEnd(n-right.length)+right+'\n');for(const line of lines.slice(1))text(line+'\n')}
+  else {for(const line of wrap(left,n))text(line+'\n');if(r.right!==undefined)for(const line of wrap(right,n))text(line.padStart(n)+'\n')}
+  out.push(29,33,0,27,69,0,27,97,0);
+ }
+ out.push(10,10,10,10);if(s.cut)out.push(29,86,0);return Uint8Array.from(out);
+}
+async function nativeLogo(o,s){
+ const logo=s.logo||o.receiptLogo;if(!logo)return new Uint8Array();
+ const im=new Image();im.src=logo;await im.decode();if(!im.naturalWidth||!im.naturalHeight)throw Error('Invalid receipt logo');
+ const max=s.paper==='58mm'?88:128,ratio=Math.min(max/im.naturalWidth,max/im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*ratio)),h=Math.max(1,Math.round(im.naturalHeight*ratio)),stride=Math.ceil(w/8),width=stride*8;
+ const c=document.createElement('canvas');c.width=width;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,width,h);ctx.drawImage(im,(width-w)/2,0,w,h);const p=ctx.getImageData(0,0,width,h).data,out=[];
+ for(let start=0;start<h;start+=16){const rows=Math.min(16,h-start);out.push(29,118,48,0,stride,0,rows,0);for(let y=start;y<start+rows;y++)for(let x=0;x<width;x+=8){let b=0;for(let bit=0;bit<8;bit++){const i=(y*width+x+bit)*4;if((p[i]+p[i+1]+p[i+2])/3<160)b|=128>>bit}out.push(b)}}return Uint8Array.from(out);
+}
+export async function fastReceipt(o,s){if(!canUseNativeReceipt(o))return receiptBitmap(o,s);let logo;try{logo=await nativeLogo(o,s)}catch{return receiptBitmap(o,s)}return nativeReceipt(o,s,logo)}

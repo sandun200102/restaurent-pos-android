@@ -1,0 +1,5 @@
+# Android 2.2.8 – Fast receipts
+
+Billing receipts (checkout and order reprints) now default to Fast receipt, using native ESC/POS font commands for the existing receipt rows and small raster bands for the logo. Existing explicit Compatibility text settings stay unchanged. Existing raster billing settings migrate to Fast receipt until the operator saves another choice. Config > Printer Settings > Billing > Ticket rendering allows Professional raster (original layout) or Compatibility text (no logo). Unsupported Unicode text uses full raster automatically. Native fonts are not pixel-identical to the raster preview. The original Bluetooth pacing, serialization, KOT print format, eight-line KOT feed, and LAN transport are unchanged to avoid introducing printer-buffer corruption. No automatic reprint on transmission failure.
+
+Tests: 158 Node tests passed. Android compilation and actual printer speed/compatibility not verified. Try Professional raster if native formatting is unsuitable, or Compatibility text if the printer cannot handle bitmap logo data.
